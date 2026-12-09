@@ -34,6 +34,7 @@ try:
         expect(page.locator("#photo-viewer")).not_to_be_visible()
         page.locator("#smartticket a[href^='demos/']").click()
         expect(page.locator("#project-viewer")).to_be_visible()
+        assert page.locator("#project-viewer").evaluate("el=>el.getBoundingClientRect().width >= innerWidth-2 && el.getBoundingClientRect().height >= innerHeight-2")
         f=page.frame_locator("#viewer-frame")
         f.locator("#st-example").select_option("security")
         f.locator("#st-form button").click()
@@ -55,7 +56,10 @@ try:
         expect(f.locator("#rows")).to_contain_text("Centro")
         assert "Norte" not in f.locator("#rows").inner_text()
         page.locator("#project-viewer [data-close]").click()
+        before=page.locator(".hero").evaluate("el=>getComputedStyle(el).backgroundColor")
         page.locator("#theme-toggle").click()
+        after=page.locator(".hero").evaluate("el=>getComputedStyle(el).backgroundColor")
+        assert before != after, "Hero must switch theme"
         assert page.locator("html").get_attribute("data-theme") in ["dark","light"]
         page.locator(".lang-control").click()
         expect(page.locator("html")).to_have_attribute("lang","en")
