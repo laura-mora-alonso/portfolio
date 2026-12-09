@@ -10,7 +10,7 @@ Bilingual responsive portfolio for Laura Mora Alonso, including a light/dark the
 - [RunTrack](https://github.com/laura-mora-alonso/runtrack): responsive web journal and native Kotlin Android source.
 - [DataInsight](https://github.com/laura-mora-alonso/data-insight): interactive analytics, SQL reconciliation and editable Power BI project source.
 
-- [FlowAgent](demos/flow-agent/README.md): controlled request workflow, human approval, audit trail and optional LLM / n8n integration starter.
+- [FlowAgent](https://github.com/laura-mora-alonso/flow-agent): controlled request workflow, human approval, audit trail and optional LLM / n8n integration starter.
 
 All public examples use fictional data. The portfolio demos do not require API keys. For technical study, see [guía de entrevista](docs/guia-entrevista.md).
 
