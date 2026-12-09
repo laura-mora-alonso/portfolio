@@ -56,6 +56,14 @@ try:
         expect(f.locator("#rows")).to_contain_text("Centro")
         assert "Norte" not in f.locator("#rows").inner_text()
         page.locator("#project-viewer [data-close]").click()
+        page.locator("#flowagent a[href^='demos/']").click()
+        f=page.frame_locator("#viewer-frame")
+        f.locator("#sample").select_option("1")
+        f.locator("#request-form button").click()
+        expect(f.locator("#requests")).to_contain_text("Pendiente de aprobación")
+        f.get_by_role("button",name="Aprobar",exact=True).click()
+        expect(f.locator("#requests")).to_contain_text("Borrador generado")
+        page.locator("#project-viewer [data-close]").click()
         before=page.locator("body").evaluate("el=>getComputedStyle(el).backgroundColor")
         hero_before=page.locator(".hero").evaluate("el=>getComputedStyle(el).backgroundColor")
         page.locator("#theme-toggle").click()
@@ -74,7 +82,7 @@ try:
         page.screenshot(path=str(out/"portfolio-projects.png"))
         page.locator("#hitos").scroll_into_view_if_needed()
         page.screenshot(path=str(out/"portfolio-experiences.png"))
-        for project in ("smart-ticket","runtrack","data-insight"):
+        for project in ("smart-ticket","runtrack","data-insight","flow-agent"):
             page.goto(base+"/demos/"+project+"/index.html")
             expect(page.locator("#return-bar a")).to_be_visible()
             page.screenshot(path=str(out/(project+".png")),full_page=True)

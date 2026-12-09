@@ -1,0 +1,52 @@
+{
+  "name": "FlowAgent - test intake",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "flowagent-demo",
+        "responseMode": "lastNode",
+        "options": {}
+      },
+      "id": "1a2b3c4d-1111-4111-8111-111111111111",
+      "name": "Test intake",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        0
+      ],
+      "webhookId": "1a2b3c4d-2222-4222-8222-222222222222"
+    },
+    {
+      "parameters": {
+        "jsCode": "const data=$json.body??$json; const subject=String(data.subject??\"\").trim(),body=String(data.body??\"\").trim(); if(subject.length<3||subject.length>120||body.length<5||body.length>2000)return [{json:{error:\"invalid_input\"}}]; const text=subject+\" \"+body; const rules={access:/acceso|permiso|alta de usuario|access|permission/i,purchase:/compr[ao]|pedido|factura|purchase|invoice|reembolso/i,support:/vpn|incidencia|error|avería|outage|printer|impresora|network/i,information:/horario|consulta|información|schedule|information/i}; const hits=Object.entries(rules).filter(([k,re])=>re.test(text)).map(([k])=>k); const category=hits.length===1?hits[0]:\"unknown\"; const routes={access:\"IT Security\",purchase:\"Procurement\",support:\"IT\",information:\"Helpdesk\",unknown:\"Manual review\"}; return [{json:{category,route:routes[category],requiresApproval:![\"support\",\"information\"].includes(category),simulated:true,action:\"draft_plan_only\"}}];"
+      },
+      "id": "1a2b3c4d-3333-4333-8333-333333333333",
+      "name": "Classify and propose plan",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        240,
+        0
+      ]
+    }
+  ],
+  "connections": {
+    "Test intake": {
+      "main": [
+        [
+          {
+            "node": "Classify and propose plan",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  }
+}

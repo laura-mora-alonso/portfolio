@@ -10,6 +10,10 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test demos/flow-agent/engine.test.js
       - run: pip install playwright
       - run: python -m playwright install --with-deps chromium
       - run: python tests/browser_test.py

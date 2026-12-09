@@ -37,6 +37,13 @@ Guía de estudio para comprender el código, ejecutarlo y explicar sus decisione
 
 **Preguntas:** ¿Qué diferencia hay entre BI y un informe estático? ¿Qué diferencia hay entre una medida DAX y una columna calculada? ¿Cómo tratas ingresos cero? ¿Por qué verificaste los mismos KPIs en SQL? ¿Cómo crearías dimensiones y una tabla de hechos en una evolución futura?
 
+## FlowAgent
+**Problema:** procesar solicitudes internas de forma controlada. El motor JavaScript valida, clasifica por reglas, asigna departamentos y aplica políticas de aprobación. Las acciones generan borradores ficticios y un registro de eventos. Un modelo opcional propone la categoría, pero nunca puede rebajar una aprobación exigida por las reglas. n8n dispone de una plantilla de recepción y enrutamiento, no de ejecución real.
+
+**Prueba:** crea una compra, comprueba que no hay acción antes de aprobar, rechaza otra solicitud y verifica su historial. Ejecuta las pruebas de transiciones. No confundas una simulación de workflow con un agente autónomo conectado a servicios reales.
+
+**Preguntas:** ¿Por qué separar clasificación de autorización? ¿Cómo impedirías acciones duplicadas? ¿Cómo harías persistente la auditoría? ¿Qué aporta un LLM frente a reglas? ¿Qué controles añadirías a un webhook público?
+
 ## Portfolio
 HTML semántico, CSS responsive, modo claro/oscuro con localStorage, versión española e inglesa, GitHub Pages, demos en iframe y visor de imágenes con dialog y retorno de foco. La web es estática; no despliega un servidor Python.
 
