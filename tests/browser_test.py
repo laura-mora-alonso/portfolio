@@ -56,10 +56,13 @@ try:
         expect(f.locator("#rows")).to_contain_text("Centro")
         assert "Norte" not in f.locator("#rows").inner_text()
         page.locator("#project-viewer [data-close]").click()
-        before=page.locator(".hero").evaluate("el=>getComputedStyle(el).backgroundColor")
+        before=page.locator("body").evaluate("el=>getComputedStyle(el).backgroundColor")
+        hero_before=page.locator(".hero").evaluate("el=>getComputedStyle(el).backgroundColor")
         page.locator("#theme-toggle").click()
-        after=page.locator(".hero").evaluate("el=>getComputedStyle(el).backgroundColor")
-        assert before != after, "Hero must switch theme"
+        after=page.locator("body").evaluate("el=>getComputedStyle(el).backgroundColor")
+        hero_after=page.locator(".hero").evaluate("el=>getComputedStyle(el).backgroundColor")
+        assert before != after, "Page body must switch theme"
+        assert hero_before == hero_after, "Navy hero must retain its visual identity"
         assert page.locator("html").get_attribute("data-theme") in ["dark","light"]
         page.locator(".lang-control").click()
         expect(page.locator("html")).to_have_attribute("lang","en")
