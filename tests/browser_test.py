@@ -20,6 +20,8 @@ try:
         page.on("pageerror",lambda e: errors.append(str(e)))
         page.goto(base+"/index.html")
         expect(page.locator("h1")).to_contain_text("Laura Mora")
+        assert page.locator("#personal").evaluate("el=>el.offsetTop") < page.locator("#proyectos").evaluate("el=>el.offsetTop")
+        expect(page.locator("#experiencia")).to_contain_text("n8n")
         for img in page.locator(".story-photo img").all():
             img.scroll_into_view_if_needed()
             expect(img).to_have_js_property("complete",True)
@@ -74,7 +76,7 @@ try:
         assert page.locator("html").get_attribute("data-theme") in ["dark","light"]
         page.locator(".lang-control").click()
         expect(page.locator("html")).to_have_attribute("lang","en")
-        expect(page.locator("#personal h2")).to_have_text("Beyond the code.")
+        expect(page.locator("#personal h2")).to_have_text("About me")
         page.locator(".lang-control").click()
         page.evaluate("document.documentElement.dataset.theme='light';localStorage.setItem('portfolio-theme','light')")
         page.reload()
